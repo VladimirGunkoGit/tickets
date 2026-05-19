@@ -1,0 +1,663 @@
+/* =========================================================================
+   Билетный виджет — Театр Ульгэр
+   Все селекторы префиксированы .tw- чтобы не конфликтовать с Тильдой
+   ========================================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap');
+
+.tw-root,
+.tw-root *,
+.tw-root *::before,
+.tw-root *::after {
+  box-sizing: border-box;
+  font-family: 'Jost', system-ui, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+.tw-root {
+  --tw-color-free: #E5E7EB;
+  --tw-color-selected: #3DA9FC;
+  --tw-color-paid: #D1D5DB;
+  --tw-color-reserved: #FCA5A5;
+  --tw-color-text: #1F2937;
+  --tw-color-text-muted: #9CA3AF;
+  --tw-color-bg: #FFFFFF;
+  --tw-color-border: #E5E7EB;
+  --tw-color-surface: #F3F4F6;
+  --tw-color-btn-active: #1F2937;
+  --tw-color-btn-disabled: #E5E7EB;
+
+  --tw-seat-size: 18px;
+  --tw-seat-gap: 4px;
+  --tw-row-gap: 6px;
+  --tw-aisle-parter: 12px;
+  --tw-aisle-amph: 32px;
+  --tw-wing-width: 106px;   /* 5 * 18 + 4 * 4 */
+  --tw-center-width: 348px; /* 16 * 18 + 15 * 4 */
+  --tw-amph-row-width: 688px;
+
+  display: block;
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 24px;
+  background: var(--tw-color-bg);
+  border: 1px solid var(--tw-color-border);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  color: var(--tw-color-text);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+/* ---------- Заголовок виджета ---------- */
+.tw-header {
+  margin-bottom: 16px;
+}
+
+.tw-event-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--tw-color-text);
+  margin-bottom: 4px;
+}
+
+.tw-event-datetime {
+  font-size: 13px;
+  color: var(--tw-color-text-muted);
+}
+
+/* ---------- Легенда ---------- */
+.tw-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  padding: 12px 0;
+  margin-bottom: 8px;
+  border-top: 1px solid var(--tw-color-border);
+  border-bottom: 1px solid var(--tw-color-border);
+  font-size: 12px;
+  color: var(--tw-color-text);
+}
+
+.tw-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.tw-legend-swatch {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  background: var(--tw-color-free);
+}
+
+.tw-legend-swatch--selected { background: var(--tw-color-selected); }
+.tw-legend-swatch--paid {
+  background: repeating-linear-gradient(
+    45deg,
+    var(--tw-color-paid),
+    var(--tw-color-paid) 2px,
+    #B0B5BD 2px,
+    #B0B5BD 4px
+  );
+}
+
+.tw-legend-prices {
+  color: var(--tw-color-text-muted);
+}
+
+/* ---------- Скролл-обёртка для мобайла ---------- */
+.tw-scroll-wrap {
+  width: 100%;
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+
+.tw-scroll-hint {
+  display: none;
+  font-size: 11px;
+  color: var(--tw-color-text-muted);
+  text-align: center;
+  padding: 4px 0;
+}
+
+.tw-hall {
+  min-width: 720px;
+  padding: 16px 8px 8px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ---------- Сцена ---------- */
+.tw-stage {
+  width: 546px;
+  max-width: 100%;
+  height: 36px;
+  background: var(--tw-color-surface);
+  border: 1px solid var(--tw-color-border);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--tw-color-text);
+  margin-bottom: 18px;
+}
+
+/* ---------- Заголовки зон ---------- */
+.tw-zone-title {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--tw-color-text);
+  margin: 12px 0 10px 0;
+  text-align: center;
+}
+
+/* ---------- Общие ряды ---------- */
+.tw-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: var(--tw-row-gap) 0;
+}
+
+.tw-row-label {
+  width: 24px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--tw-color-text-muted);
+  flex-shrink: 0;
+}
+
+.tw-row-label--left  { margin-right: 8px; }
+.tw-row-label--right { margin-left: 8px; }
+
+/* ---------- Партер ---------- */
+.tw-row--parter .tw-section {
+  display: flex;
+  gap: var(--tw-seat-gap);
+}
+
+.tw-row--parter .tw-section + .tw-section {
+  margin-left: var(--tw-aisle-parter);
+}
+
+/* ---------- Амфитеатр / последний ряд ---------- */
+.tw-row--amph {
+  width: var(--tw-amph-row-width);
+}
+
+.tw-row--amph .tw-wing {
+  width: var(--tw-wing-width);
+  display: flex;
+  gap: var(--tw-seat-gap);
+  flex-shrink: 0;
+}
+
+.tw-row--amph .tw-wing--left  { justify-content: flex-start; }
+.tw-row--amph .tw-wing--right { justify-content: flex-end; }
+
+.tw-row--amph .tw-center {
+  width: var(--tw-center-width);
+  display: flex;
+  gap: var(--tw-seat-gap);
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.tw-row--amph .tw-aisle {
+  width: var(--tw-aisle-amph);
+  flex-shrink: 0;
+}
+
+/* ---------- Место ---------- */
+.tw-seat {
+  width: var(--tw-seat-size);
+  height: var(--tw-seat-size);
+  border-radius: 4px;
+  border: 0;
+  padding: 0;
+  background: var(--tw-color-free);
+  cursor: pointer;
+  position: relative;
+  font-family: inherit;
+  font-size: 9px;
+  font-weight: 500;
+  color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.12s ease, transform 0.08s ease;
+}
+
+.tw-seat:hover:not(.tw-seat--paid):not(.tw-seat--reserved) {
+  transform: scale(1.12);
+}
+
+.tw-seat--selected {
+  background: var(--tw-color-selected);
+  color: #FFFFFF;
+}
+
+.tw-seat--paid {
+  background: repeating-linear-gradient(
+    45deg,
+    var(--tw-color-paid),
+    var(--tw-color-paid) 2px,
+    #B0B5BD 2px,
+    #B0B5BD 4px
+  );
+  cursor: not-allowed;
+}
+
+.tw-seat--reserved {
+  background: var(--tw-color-reserved);
+  cursor: not-allowed;
+}
+
+/* Tooltip — только при наведении */
+.tw-seat[data-tooltip]:hover::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--tw-color-text);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 400;
+  padding: 4px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 100;
+}
+
+/* ---------- Нижняя итоговая панель ---------- */
+.tw-summary {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--tw-color-border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.tw-summary-list {
+  flex: 1 1 60%;
+  min-width: 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--tw-color-text);
+}
+
+.tw-summary-empty {
+  color: var(--tw-color-text-muted);
+  font-style: normal;
+  font-size: 13px;
+}
+
+.tw-summary-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tw-summary-line span:last-child {
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.tw-summary-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.tw-total {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--tw-color-text);
+}
+
+.tw-total small {
+  font-weight: 400;
+  color: var(--tw-color-text-muted);
+  margin-right: 4px;
+}
+
+.tw-pay-btn {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 12px 24px;
+  border-radius: 8px;
+  border: 0;
+  background: var(--tw-color-btn-active);
+  color: #FFFFFF;
+  cursor: pointer;
+  min-width: 200px;
+  transition: opacity 0.15s ease, background 0.15s ease;
+}
+
+.tw-pay-btn:hover:not(:disabled) {
+  opacity: 0.88;
+}
+
+.tw-pay-btn:disabled {
+  background: var(--tw-color-btn-disabled);
+  color: var(--tw-color-text-muted);
+  cursor: not-allowed;
+}
+
+/* ---------- Тост ---------- */
+.tw-toast-wrap {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 10001;
+  pointer-events: none;
+}
+
+.tw-toast {
+  background: var(--tw-color-text);
+  color: #FFFFFF;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  max-width: 90vw;
+}
+
+.tw-toast--show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- Модальное окно ---------- */
+.tw-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(31, 41, 55, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  padding: 16px;
+}
+
+.tw-modal {
+  background: #FFFFFF;
+  border-radius: 12px;
+  padding: 28px;
+  width: 100%;
+  max-width: 420px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+
+.tw-modal h2 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--tw-color-text);
+}
+
+.tw-modal-subtitle {
+  font-size: 13px;
+  color: var(--tw-color-text-muted);
+  margin-bottom: 20px;
+}
+
+.tw-field {
+  margin-bottom: 14px;
+}
+
+.tw-field label {
+  display: block;
+  font-size: 12px;
+  color: var(--tw-color-text-muted);
+  margin-bottom: 4px;
+}
+
+.tw-field input {
+  width: 100%;
+  font-family: inherit;
+  font-size: 14px;
+  padding: 10px 12px;
+  border: 1px solid var(--tw-color-border);
+  border-radius: 8px;
+  background: #FFFFFF;
+  color: var(--tw-color-text);
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.tw-field input:focus {
+  border-color: var(--tw-color-selected);
+}
+
+.tw-field--error input {
+  border-color: #DC2626;
+}
+
+.tw-field-error {
+  display: none;
+  font-size: 11px;
+  color: #DC2626;
+  margin-top: 4px;
+}
+
+.tw-field--error .tw-field-error {
+  display: block;
+}
+
+.tw-modal-disclaimer {
+  font-size: 11px;
+  color: var(--tw-color-text-muted);
+  margin: 12px 0 16px 0;
+  line-height: 1.4;
+}
+
+.tw-modal-actions {
+  display: flex;
+  gap: 8px;
+  flex-direction: row-reverse;
+}
+
+.tw-modal-actions button {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: 0;
+  cursor: pointer;
+}
+
+.tw-btn-primary {
+  background: var(--tw-color-btn-active);
+  color: #FFFFFF;
+  font-weight: 600 !important;
+}
+
+.tw-btn-primary:disabled {
+  background: var(--tw-color-btn-disabled);
+  color: var(--tw-color-text-muted);
+  cursor: not-allowed;
+}
+
+.tw-btn-secondary {
+  background: transparent;
+  color: var(--tw-color-text-muted);
+}
+
+.tw-btn-secondary:hover {
+  color: var(--tw-color-text);
+}
+
+/* ---------- Экран успеха ---------- */
+.tw-success {
+  text-align: left;
+}
+
+.tw-success-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #DCFCE7;
+  color: #16A34A;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  margin-bottom: 14px;
+}
+
+.tw-success h2 {
+  margin-bottom: 8px;
+}
+
+.tw-success p {
+  font-size: 13px;
+  color: var(--tw-color-text);
+  margin-bottom: 14px;
+  line-height: 1.5;
+}
+
+.tw-success .tw-seat-list {
+  background: #F9FAFB;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 16px;
+  font-size: 13px;
+  color: var(--tw-color-text);
+}
+
+.tw-success .tw-seat-list-item {
+  padding: 2px 0;
+}
+
+.tw-success-timer {
+  font-size: 12px;
+  color: var(--tw-color-text-muted);
+  margin-bottom: 16px;
+}
+
+.tw-success-timer strong {
+  color: var(--tw-color-text);
+  font-weight: 500;
+}
+
+.tw-pay-link {
+  display: block;
+  width: 100%;
+  text-align: center;
+  background: var(--tw-color-btn-active);
+  color: #FFFFFF;
+  text-decoration: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.tw-pay-link:hover {
+  opacity: 0.88;
+}
+
+/* ---------- Состояния загрузки / ошибки ---------- */
+.tw-state-banner {
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  margin: 12px 0;
+  display: none;
+}
+
+.tw-state-banner--error {
+  display: block;
+  background: #FEF2F2;
+  color: #B91C1C;
+  border: 1px solid #FECACA;
+}
+
+.tw-state-banner--demo {
+  display: block;
+  background: #FFFBEB;
+  color: #92400E;
+  border: 1px solid #FDE68A;
+}
+
+.tw-loading {
+  padding: 32px;
+  text-align: center;
+  color: var(--tw-color-text-muted);
+  font-size: 13px;
+}
+
+/* ---------- Адаптив ---------- */
+@media (max-width: 768px) {
+  .tw-root {
+    padding: 16px;
+    border-radius: 8px;
+  }
+
+  .tw-root {
+    --tw-seat-size: 14px;
+    --tw-seat-gap: 3px;
+    --tw-aisle-parter: 8px;
+    --tw-aisle-amph: 22px;
+    --tw-wing-width: 82px;     /* 5 * 14 + 4 * 3 */
+    --tw-center-width: 269px;  /* 16 * 14 + 15 * 3 */
+    --tw-amph-row-width: 525px;
+  }
+
+  .tw-stage { width: 420px; }
+
+  .tw-event-title { font-size: 17px; }
+
+  .tw-scroll-hint { display: block; }
+
+  .tw-summary-right {
+    width: 100%;
+    align-items: stretch;
+  }
+
+  .tw-pay-btn { width: 100%; }
+
+  .tw-modal { padding: 20px; }
+}
+
+@media (max-width: 480px) {
+  .tw-legend { font-size: 11px; }
+  .tw-legend-prices { display: block; flex-basis: 100%; }
+}
+
+/* ---------- Шторка показа в hidden состоянии ---------- */
+.tw-hidden { display: none !important; }
+
+/* Без перебивки скроллом сайта при открытой модалке */
+body.tw-no-scroll { overflow: hidden; }

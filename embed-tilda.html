@@ -1,0 +1,41 @@
+<!--
+  ============================================================================
+  БИЛЕТНЫЙ ВИДЖЕТ — ТЕАТР УЛЬГЭР
+  ============================================================================
+  Этот файл копируется ЦЕЛИКОМ в HTML-блок Тильды (T123).
+
+  Перед вставкой замените 4 плейсхолдера ниже на реальные значения:
+    1) GH_USER/GH_REPO  → имя пользователя и репозитория на GitHub,
+                           куда залиты ticket-widget.css и ticket-widget.js
+                           (или используйте свой CDN: например, jsDelivr).
+    2) YOUR_APPS_SCRIPT_URL → URL Web App после деплоя Apps Script.
+    3) EMAILJS_PUBLIC, EMAILJS_SERVICE, EMAILJS_TEMPLATE → ключи из EmailJS.
+    4) data-event-id     → ID конкретного события (для следующего события —
+                           создайте новый лист seats_evt_<id> в Google Sheets
+                           и поменяйте этот атрибут, ничего больше).
+
+  Если плейсхолдер YOUR_APPS_SCRIPT_URL не заменён — виджет включает
+  demo-режим (на localStorage) и работает без реального бэкенда.
+  ============================================================================
+-->
+
+<!-- Стили виджета (один раз на странице) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/GH_USER/GH_REPO@main/widget/ticket-widget.css">
+
+<!-- EmailJS SDK для отправки писем (один раз на странице) -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<!-- Сам виджет -->
+<div id="ticket-widget"
+     data-event-id="evt_volshebnyy_shater"
+     data-event-title="Волшебный шатер"
+     data-event-datetime="2026-05-20T20:00"
+     data-api="YOUR_APPS_SCRIPT_URL"
+     data-emailjs-public="EMAILJS_PUBLIC"
+     data-emailjs-service="EMAILJS_SERVICE"
+     data-emailjs-template="EMAILJS_TEMPLATE"
+     data-organizer="Театр Ульгэр"
+     data-organizer-email="vlagunko@gmail.com"></div>
+
+<!-- Логика виджета -->
+<script src="https://cdn.jsdelivr.net/gh/GH_USER/GH_REPO@main/widget/ticket-widget.js" defer></script>

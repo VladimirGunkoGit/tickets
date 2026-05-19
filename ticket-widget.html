@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Билеты — Театр Ульгэр · Волшебный шатер</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 40px 16px;
+      background: #FAFBFC;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+    }
+  </style>
+
+  <!-- 1) Стили виджета -->
+  <link rel="stylesheet" href="./ticket-widget.css">
+
+  <!-- 2) (опционально) EmailJS SDK — нужен только если data-emailjs-* заданы -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+
+  <!--
+    Виджет билетной системы.
+
+    Все настройки — через data-* атрибуты.
+    Если data-api не задан или равен "demo" — виджет работает в demo-режиме
+    на localStorage (для отладки внешнего вида перед подключением бэкенда).
+
+    После создания Apps Script Web App и EmailJS-аккаунта подставьте сюда
+    реальные ключи.
+  -->
+  <div id="ticket-widget"
+       data-event-id="evt_volshebnyy_shater"
+       data-event-title="Волшебный шатер"
+       data-event-datetime="2026-05-20T20:00"
+       data-api="demo"
+       data-emailjs-public=""
+       data-emailjs-service=""
+       data-emailjs-template=""
+       data-organizer="Театр Ульгэр"
+       data-organizer-email="vlagunko@gmail.com"></div>
+
+  <!-- 3) Логика виджета (defer чтобы DOM был готов) -->
+  <script src="./ticket-widget.js" defer></script>
+
+</body>
+</html>
