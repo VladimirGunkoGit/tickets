@@ -128,7 +128,7 @@
       '<div class="tw-legend">' +
         '<span class="tw-legend-item"><span class="tw-legend-swatch"></span>Свободно</span>' +
         '<span class="tw-legend-item"><span class="tw-legend-swatch tw-legend-swatch--selected"></span>Выбрано</span>' +
-        '<span class="tw-legend-item"><span class="tw-legend-swatch tw-legend-swatch--paid"></span>Занято</span>' +
+        '<span class="tw-legend-item"><span class="tw-legend-swatch tw-legend-swatch--taken"></span>Занято</span>' +
         '<span class="tw-legend-prices">Партер 1000 ₽ · Амфитеатр 800 ₽ · Последний ряд 600 ₽</span>' +
       '</div>' +
       '<div class="tw-scroll-hint">← листайте схему →</div>' +
@@ -141,10 +141,8 @@
         '<div class="tw-summary-list" data-role="summary-list">' +
           '<div class="tw-summary-empty">Выберите от 1 до 6 мест на схеме</div>' +
         '</div>' +
-        '<div class="tw-summary-right">' +
-          '<div class="tw-total" data-role="total"><small>Итого:</small> 0 ₽</div>' +
-          '<button class="tw-pay-btn" data-role="pay-btn" disabled>Оплатить билеты</button>' +
-        '</div>' +
+        '<div class="tw-total" data-role="total"><small>Итого:</small> 0 ₽</div>' +
+        '<button class="tw-pay-btn" data-role="pay-btn" disabled>Оплатить билеты</button>' +
       '</div>';
 
     this.elements.hall = this.root.querySelector('[data-role="hall"]');

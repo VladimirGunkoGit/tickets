@@ -16,99 +16,90 @@
 }
 
 .tw-root {
-  --tw-color-free: #E5E7EB;
-  --tw-color-selected: #3DA9FC;
-  --tw-color-paid: #D1D5DB;
-  --tw-color-reserved: #FCA5A5;
+  --tw-color-free: #BFDBFE;       /* бледно-голубой */
+  --tw-color-free-hover: #93C5FD;
+  --tw-color-selected: #EC4899;   /* ярко-розовый */
+  --tw-color-taken: #D1D5DB;      /* светло-серый — paid + reserved */
   --tw-color-text: #1F2937;
-  --tw-color-text-muted: #9CA3AF;
+  --tw-color-text-muted: #6B7280;
   --tw-color-bg: #FFFFFF;
-  --tw-color-border: #E5E7EB;
-  --tw-color-surface: #F3F4F6;
+  --tw-color-walls: #1F2937;      /* «стены» зала */
+  --tw-color-stage-bg: #F3F4F6;
   --tw-color-btn-active: #1F2937;
   --tw-color-btn-disabled: #E5E7EB;
 
-  --tw-seat-size: 18px;
-  --tw-seat-gap: 4px;
-  --tw-row-gap: 6px;
-  --tw-aisle-parter: 12px;
-  --tw-aisle-amph: 32px;
-  --tw-wing-width: 106px;   /* 5 * 18 + 4 * 4 */
-  --tw-center-width: 348px; /* 16 * 18 + 15 * 4 */
-  --tw-amph-row-width: 688px;
+  --tw-seat-size: 22px;
+  --tw-seat-gap: 5px;
+  --tw-row-gap: 7px;
+  --tw-aisle-parter: 14px;
+  --tw-aisle-amph: 40px;
+  --tw-wing-width: 130px;   /* 5 * 22 + 4 * 5 */
+  --tw-center-width: 427px; /* 16 * 22 + 15 * 5 */
+  --tw-amph-row-width: 767px;
 
   display: block;
   width: 100%;
-  max-width: 800px;
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 24px;
-  background: var(--tw-color-bg);
-  border: 1px solid var(--tw-color-border);
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  padding: 16px;
+  background: transparent;
   color: var(--tw-color-text);
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.4;
 }
 
 /* ---------- Заголовок виджета ---------- */
 .tw-header {
-  margin-bottom: 16px;
+  margin-bottom: 20px;
+  text-align: center;
 }
 
 .tw-event-title {
-  font-size: 20px;
+  font-size: 36px;
   font-weight: 600;
   color: var(--tw-color-text);
-  margin-bottom: 4px;
+  margin-bottom: 6px;
+  letter-spacing: -0.5px;
 }
 
 .tw-event-datetime {
-  font-size: 13px;
+  font-size: 17px;
   color: var(--tw-color-text-muted);
+  font-weight: 400;
 }
 
 /* ---------- Легенда ---------- */
 .tw-legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px 20px;
-  padding: 12px 0;
-  margin-bottom: 8px;
-  border-top: 1px solid var(--tw-color-border);
-  border-bottom: 1px solid var(--tw-color-border);
-  font-size: 12px;
+  justify-content: center;
+  gap: 14px 28px;
+  padding: 14px 0 22px 0;
+  font-size: 14px;
   color: var(--tw-color-text);
 }
 
 .tw-legend-item {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   white-space: nowrap;
 }
 
 .tw-legend-swatch {
   display: inline-block;
-  width: 14px;
-  height: 14px;
-  border-radius: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
   background: var(--tw-color-free);
 }
 
 .tw-legend-swatch--selected { background: var(--tw-color-selected); }
-.tw-legend-swatch--paid {
-  background: repeating-linear-gradient(
-    45deg,
-    var(--tw-color-paid),
-    var(--tw-color-paid) 2px,
-    #B0B5BD 2px,
-    #B0B5BD 4px
-  );
-}
+.tw-legend-swatch--taken    { background: var(--tw-color-taken); }
 
 .tw-legend-prices {
   color: var(--tw-color-text-muted);
+  font-size: 13px;
 }
 
 /* ---------- Скролл-обёртка для мобайла ---------- */
@@ -127,37 +118,42 @@
 }
 
 .tw-hall {
-  min-width: 720px;
-  padding: 16px 8px 8px 8px;
+  min-width: 880px;
+  padding: 32px 28px 28px 28px;
   display: flex;
   flex-direction: column;
   align-items: center;
+  border: 3px solid var(--tw-color-walls);
+  border-radius: 16px;
+  background: #FFFFFF;
 }
 
 /* ---------- Сцена ---------- */
 .tw-stage {
-  width: 546px;
+  width: 640px;
   max-width: 100%;
-  height: 36px;
-  background: var(--tw-color-surface);
-  border: 1px solid var(--tw-color-border);
-  border-radius: 8px;
+  height: 44px;
+  background: var(--tw-color-stage-bg);
+  border: 2px solid var(--tw-color-walls);
+  border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 14px;
+  font-size: 18px;
   font-weight: 500;
   color: var(--tw-color-text);
-  margin-bottom: 18px;
+  margin-bottom: 22px;
+  letter-spacing: 0.5px;
 }
 
 /* ---------- Заголовки зон ---------- */
 .tw-zone-title {
-  font-size: 15px;
-  font-weight: 500;
+  font-size: 22px;
+  font-weight: 600;
   color: var(--tw-color-text);
-  margin: 12px 0 10px 0;
+  margin: 18px 0 14px 0;
   text-align: center;
+  letter-spacing: -0.2px;
 }
 
 /* ---------- Общие ряды ---------- */
@@ -169,9 +165,9 @@
 }
 
 .tw-row-label {
-  width: 24px;
+  width: 26px;
   text-align: center;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 400;
   color: var(--tw-color-text-muted);
   flex-shrink: 0;
@@ -222,14 +218,14 @@
 .tw-seat {
   width: var(--tw-seat-size);
   height: var(--tw-seat-size);
-  border-radius: 4px;
+  border-radius: 5px;
   border: 0;
   padding: 0;
   background: var(--tw-color-free);
   cursor: pointer;
   position: relative;
   font-family: inherit;
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 500;
   color: transparent;
   display: flex;
@@ -239,27 +235,18 @@
 }
 
 .tw-seat:hover:not(.tw-seat--paid):not(.tw-seat--reserved) {
+  background: var(--tw-color-free-hover);
   transform: scale(1.12);
 }
 
 .tw-seat--selected {
-  background: var(--tw-color-selected);
+  background: var(--tw-color-selected) !important;
   color: #FFFFFF;
 }
 
-.tw-seat--paid {
-  background: repeating-linear-gradient(
-    45deg,
-    var(--tw-color-paid),
-    var(--tw-color-paid) 2px,
-    #B0B5BD 2px,
-    #B0B5BD 4px
-  );
-  cursor: not-allowed;
-}
-
+.tw-seat--paid,
 .tw-seat--reserved {
-  background: var(--tw-color-reserved);
+  background: var(--tw-color-taken);
   cursor: not-allowed;
 }
 
@@ -283,36 +270,35 @@
 
 /* ---------- Нижняя итоговая панель ---------- */
 .tw-summary {
-  margin-top: 20px;
-  padding-top: 16px;
-  border-top: 1px solid var(--tw-color-border);
+  margin-top: 28px;
+  padding-top: 24px;
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: center;
   gap: 16px;
-  align-items: flex-end;
-  justify-content: space-between;
 }
 
 .tw-summary-list {
-  flex: 1 1 60%;
-  min-width: 240px;
+  width: 100%;
+  max-width: 520px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  font-size: 13px;
+  gap: 6px;
+  font-size: 15px;
   color: var(--tw-color-text);
 }
 
 .tw-summary-empty {
   color: var(--tw-color-text-muted);
   font-style: normal;
-  font-size: 13px;
+  font-size: 15px;
+  text-align: center;
 }
 
 .tw-summary-line {
   display: flex;
   justify-content: space-between;
-  gap: 12px;
+  gap: 14px;
 }
 
 .tw-summary-line span:last-child {
@@ -320,42 +306,40 @@
   white-space: nowrap;
 }
 
-.tw-summary-right {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 12px;
-  flex-shrink: 0;
-}
-
 .tw-total {
-  font-size: 15px;
+  font-size: 22px;
   font-weight: 600;
   color: var(--tw-color-text);
+  text-align: center;
+  margin-top: 4px;
 }
 
 .tw-total small {
   font-weight: 400;
   color: var(--tw-color-text-muted);
-  margin-right: 4px;
+  font-size: 16px;
+  margin-right: 6px;
 }
 
 .tw-pay-btn {
   font-family: inherit;
-  font-size: 14px;
+  font-size: 18px;
   font-weight: 600;
-  padding: 12px 24px;
-  border-radius: 8px;
+  padding: 18px 56px;
+  border-radius: 12px;
   border: 0;
   background: var(--tw-color-btn-active);
   color: #FFFFFF;
   cursor: pointer;
-  min-width: 200px;
-  transition: opacity 0.15s ease, background 0.15s ease;
+  min-width: 320px;
+  letter-spacing: 0.3px;
+  transition: opacity 0.15s ease, background 0.15s ease, transform 0.08s ease;
+  margin-top: 8px;
 }
 
 .tw-pay-btn:hover:not(:disabled) {
-  opacity: 0.88;
+  opacity: 0.9;
+  transform: translateY(-1px);
 }
 
 .tw-pay-btn:disabled {
@@ -447,7 +431,7 @@
   font-family: inherit;
   font-size: 14px;
   padding: 10px 12px;
-  border: 1px solid var(--tw-color-border);
+  border: 1px solid #E5E7EB;
   border-radius: 8px;
   background: #FFFFFF;
   color: var(--tw-color-text);
@@ -456,7 +440,7 @@
 }
 
 .tw-field input:focus {
-  border-color: var(--tw-color-selected);
+  border-color: var(--tw-color-walls);
 }
 
 .tw-field--error input {
@@ -619,41 +603,48 @@
 }
 
 /* ---------- Адаптив ---------- */
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   .tw-root {
-    padding: 16px;
-    border-radius: 8px;
+    padding: 12px;
   }
 
   .tw-root {
-    --tw-seat-size: 14px;
+    --tw-seat-size: 16px;
     --tw-seat-gap: 3px;
-    --tw-aisle-parter: 8px;
-    --tw-aisle-amph: 22px;
-    --tw-wing-width: 82px;     /* 5 * 14 + 4 * 3 */
-    --tw-center-width: 269px;  /* 16 * 14 + 15 * 3 */
-    --tw-amph-row-width: 525px;
+    --tw-aisle-parter: 10px;
+    --tw-aisle-amph: 26px;
+    --tw-wing-width: 92px;     /* 5 * 16 + 4 * 3 */
+    --tw-center-width: 301px;  /* 16 * 16 + 15 * 3 */
+    --tw-amph-row-width: 595px;
   }
 
-  .tw-stage { width: 420px; }
+  .tw-hall {
+    min-width: 660px;
+    padding: 20px 16px;
+  }
 
-  .tw-event-title { font-size: 17px; }
+  .tw-stage { width: 480px; height: 38px; font-size: 16px; }
+
+  .tw-event-title { font-size: 26px; }
+  .tw-event-datetime { font-size: 15px; }
+  .tw-zone-title { font-size: 18px; }
 
   .tw-scroll-hint { display: block; }
 
-  .tw-summary-right {
+  .tw-pay-btn {
     width: 100%;
-    align-items: stretch;
+    min-width: 0;
+    padding: 16px 24px;
+    font-size: 16px;
   }
-
-  .tw-pay-btn { width: 100%; }
 
   .tw-modal { padding: 20px; }
 }
 
 @media (max-width: 480px) {
-  .tw-legend { font-size: 11px; }
-  .tw-legend-prices { display: block; flex-basis: 100%; }
+  .tw-legend { font-size: 12px; gap: 10px 16px; }
+  .tw-legend-prices { display: block; flex-basis: 100%; text-align: center; }
+  .tw-event-title { font-size: 22px; }
 }
 
 /* ---------- Шторка показа в hidden состоянии ---------- */
